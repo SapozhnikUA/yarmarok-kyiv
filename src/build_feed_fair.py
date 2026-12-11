@@ -13,7 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 BASE_URL = (
-    "https://gisserver.kyivcity.gov.ua/mayno/rest/services/"
+    "https://gis.kyivcity.gov.ua/server/rest/services/"
     "KYIV_API/Trade_api/MapServer"
 )
 PLANNED_LAYER = 1
