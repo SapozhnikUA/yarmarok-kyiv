@@ -7,6 +7,7 @@ import html
 import json
 import os
 import subprocess
+import shutil
 import sys
 import urllib.parse
 import urllib.request
@@ -20,6 +21,8 @@ API_LAYER = 1
 REPORT_PATH = Path("outpoot/fairs-report.html")
 STATE_PATH = Path("outpoot/fairs-monitor-state.json")
 API_JSON_PATH = Path("outpoot/fairs-api.json")
+MAP_TEMPLATE_PATH = Path("src/fair-map.html")
+MAP_OUTPUT_PATH = Path("outpoot/fair-map.html")
 WEEKDAYS = ("понеділок", "вівторок", "середа", "четвер", "п’ятниця", "субота", "неділя")
 REPORT_URL = "https://sapozhnikua.github.io/yarmarok-kyiv/fairs-report.html"
 GIS_LAYER_URL = f"{BASE_URL}/{API_LAYER}"
@@ -86,7 +89,7 @@ def osm_map_url(latitude: float, longitude: float) -> str:
 def fetch_api_rows() -> list[dict]:
     params = urllib.parse.urlencode({
         "where": "1=1",
-        "outFields": FIELDS,
+        "outFields": "*",
         "returnGeometry": "true",
         "outSR": "4326",
         "orderByFields": "date_release ASC",
@@ -120,6 +123,8 @@ def fetch_api_rows() -> list[dict]:
             "district": a.get("district") or "",
             "status": a.get("status_text") or "",
             "organizer": a.get("organizer") or "",
+            "attributes": a,
+            "geometry": feature.get("geometry"),
         })
     return rows
 
@@ -268,9 +273,9 @@ def render_report(api_rows: list[dict], future_api: list[dict], mapping: dict,
         ) or "—"
         latitude, longitude = item.get("latitude"), item.get("longitude")
         if latitude is not None and longitude is not None:
+            map_url = f"fair-map.html?objectid={urllib.parse.quote(str(item.get('objectid') or ''))}"
             map_html = (
-                f'<a href="{html.escape(osm_map_url(latitude, longitude), quote=True)}" '
-                f'target="_blank" rel="noopener">На мапі</a>'
+                f'<a href="{html.escape(map_url, quote=True)}" target="_blank" rel="noopener">На мапі з контуром і даними</a>'
                 f'<br><small>{latitude:.6f}, {longitude:.6f}</small>'
             )
         else:
@@ -453,6 +458,7 @@ def main() -> int:
         pass
 
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(MAP_TEMPLATE_PATH, MAP_OUTPUT_PATH)
     REPORT_PATH.write_text(
         render_report(api_rows, future_api, mapping, incidents, api_error, api_checked_at),
         encoding="utf-8",
