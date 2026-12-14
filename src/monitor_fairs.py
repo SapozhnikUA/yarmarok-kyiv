@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Hourly monitor for Kyiv seasonal fairs using only the official GIS API."""
+"""Hourly monitor for Kyiv seasonal fairs using only the official GIS API.
+Also publishes an interactive map with the source geometry and all GIS attributes.
+"""
 from __future__ import annotations
 
 import hashlib
