@@ -145,6 +145,54 @@
       "street": "вул. Юрківська"
     },
     {
+      "polyline": "50.4375745567198 30.64636730310541 50.437197726372155 30.646341376885086",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-18T07:00:00+02:00",
+      "endtime": "2026-12-18T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261218_736947_1",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Гроденська"
+    },
+    {
+      "polyline": "50.4364575165189 30.646248334491528 50.43560995049066 30.646127132692005",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-18T07:00:00+02:00",
+      "endtime": "2026-12-18T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261218_736947_2",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Гроденська"
+    },
+    {
+      "polyline": "50.437197726372155 30.646341376885086 50.43703234428689 30.646320588674246",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-18T07:00:00+02:00",
+      "endtime": "2026-12-18T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261218_736947_3",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Гроденська"
+    },
+    {
+      "polyline": "50.43703234428689 30.646320588674246 50.4364575165189 30.646248334491528",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-18T07:00:00+02:00",
+      "endtime": "2026-12-18T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261218_736947_4",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Гроденська"
+    },
+    {
       "polyline": "50.47495033105694 30.620962135984346 50.475256476650074 30.622061914634887",
       "direction": "BOTH_DIRECTIONS",
       "starttime": "2026-12-18T07:00:00+02:00",
