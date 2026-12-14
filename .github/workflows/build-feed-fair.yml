@@ -42,6 +42,7 @@ jobs:
       - name: Перевірити сформовані файли
         run: |
           test -s outpoot/fairs-report.html
+          test -s outpoot/fair-map.html
           test -s outpoot/fairs-api.json
           python -m json.tool outpoot/fairs-api.json > /dev/null
           if test -f outpoot/feed_fair.json; then
@@ -64,7 +65,7 @@ jobs:
             fi
             echo "Дата звіту змінилася: публікуємо актуальні дані й прибираємо минулі ярмарки."
           fi
-          git add outpoot/feed_fair.json outpoot/fairs-report.html outpoot/fairs-api.json
+          git add outpoot/feed_fair.json outpoot/fairs-report.html outpoot/fairs-api.json outpoot/fair-map.html
           if git diff --cached --quiet; then
             echo "Згенеровані файли не змінилися; новий коміт не потрібен."
             exit 0
@@ -92,7 +93,7 @@ jobs:
               echo "Актуальні дані GIS API вже є в main."
               exit 0
             fi
-            git add outpoot/feed_fair.json outpoot/fairs-report.html outpoot/fairs-api.json
+            git add outpoot/feed_fair.json outpoot/fairs-report.html outpoot/fairs-api.json outpoot/fair-map.html
             git commit -m "Update Kyiv fairs monitoring data"
           done
 
