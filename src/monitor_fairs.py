@@ -22,13 +22,73 @@ STATE_PATH = Path("outpoot/fairs-monitor-state.json")
 API_JSON_PATH = Path("outpoot/fairs-api.json")
 WEEKDAYS = ("понеділок", "вівторок", "середа", "четвер", "п’ятниця", "субота", "неділя")
 REPORT_URL = "https://sapozhnikua.github.io/yarmarok-kyiv/fairs-report.html"
+GIS_LAYER_URL = f"{BASE_URL}/{API_LAYER}"
+DATASET_URL = "https://data.kyivcity.gov.ua/dataset/vidomosti-pro-iarmarky-strok-provedennia-mistse-kilkist-ta-vartist-mists-orhanizatoriv--dep-industry"
+DATASET_MAP_URL = (
+    DATASET_URL
+    + "/resource/40b334b7-e4e5-4741-89f1-044a67f7e23f"
+    + "/view/37619dee-ff65-4e77-b6aa-94c432130cd8"
+)
+
+
+def geometry_centroid(geometry: dict | None) -> tuple[float | None, float | None]:
+    """Return (latitude, longitude) from an ArcGIS geometry in EPSG:4326."""
+    if not geometry:
+        return None, None
+    if geometry.get("x") is not None and geometry.get("y") is not None:
+        return float(geometry["y"]), float(geometry["x"])
+    rings = geometry.get("rings") or []
+    if not rings:
+        return None, None
+    def ring_area(points):
+        return abs(sum(
+            points[i][0] * points[i + 1][1] - points[i + 1][0] * points[i][1]
+            for i in range(len(points) - 1)
+        ))
+    ring = max(rings, key=ring_area)
+    if len(ring) < 3:
+        return None, None
+    twice_area = 0.0
+    cx = cy = 0.0
+    for i in range(len(ring) - 1):
+        x1, y1 = ring[i]
+        x2, y2 = ring[i + 1]
+        cross = x1 * y2 - x2 * y1
+        twice_area += cross
+        cx += (x1 + x2) * cross
+        cy += (y1 + y2) * cross
+    if abs(twice_area) < 1e-12:
+        points = ring[:-1] if ring[0] == ring[-1] else ring
+        return (
+            sum(point[1] for point in points) / len(points),
+            sum(point[0] for point in points) / len(points),
+        )
+    return cy / (3 * twice_area), cx / (3 * twice_area)
+
+
+def gis_record_url(objectid: str | int) -> str:
+    query = urllib.parse.urlencode({
+        "where": f"objectid={objectid}",
+        "outFields": "*",
+        "returnGeometry": "true",
+        "outSR": "4326",
+        "f": "pjson",
+    })
+    return f"{GIS_LAYER_URL}/query?{query}"
+
+
+def osm_map_url(latitude: float, longitude: float) -> str:
+    lat = f"{latitude:.6f}"
+    lon = f"{longitude:.6f}"
+    return f"https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=18/{lat}/{lon}"
 
 
 def fetch_api_rows() -> list[dict]:
     params = urllib.parse.urlencode({
         "where": "1=1",
         "outFields": FIELDS,
-        "returnGeometry": "false",
+        "returnGeometry": "true",
+        "outSR": "4326",
         "orderByFields": "date_release ASC",
         "resultRecordCount": "10000",
         "f": "json",
@@ -49,9 +109,12 @@ def fetch_api_rows() -> list[dict]:
         if stamp is None:
             continue
         dt = datetime.fromtimestamp(stamp / 1000, tz=ZoneInfo("UTC")).astimezone(KYIV)
+        latitude, longitude = geometry_centroid(feature.get("geometry"))
         rows.append({
             "date": dt.date().isoformat(),
             "objectid": a.get("objectid"),
+            "latitude": latitude,
+            "longitude": longitude,
             "address": a.get("address") or "",
             "address_kd": a.get("address_kd") or "",
             "district": a.get("district") or "",
@@ -173,6 +236,7 @@ def render_report(api_rows: list[dict], future_api: list[dict], mapping: dict,
             key=lambda value: (not value.isdigit(), int(value) if value.isdigit() else value),
         )
         item["objectids"] = ", ".join(objectids) or "—"
+        item["objectid_values"] = objectids
         if item.get("date", "") < today_iso:
             item["status"] = "Закінчилось"
         else:
@@ -193,17 +257,36 @@ def render_report(api_rows: list[dict], future_api: list[dict], mapping: dict,
             )
         else:
             feed_status = '<span class="no">Не потрапив у feed</span>'
+        objectid_values = item.get("objectid_values") or (
+            [item.get("objectid")] if item.get("objectid") is not None else []
+        )
+        objectid_html = ", ".join(
+            f'<a href="{html.escape(gis_record_url(objectid), quote=True)}" '
+            f'target="_blank" rel="noopener" title="Відкрити GIS-запис Object ID {html.escape(str(objectid))}">'
+            f'#{html.escape(str(objectid))}</a>'
+            for objectid in objectid_values
+        ) or "—"
+        latitude, longitude = item.get("latitude"), item.get("longitude")
+        if latitude is not None and longitude is not None:
+            map_html = (
+                f'<a href="{html.escape(osm_map_url(latitude, longitude), quote=True)}" '
+                f'target="_blank" rel="noopener">На мапі</a>'
+                f'<br><small>{latitude:.6f}, {longitude:.6f}</small>'
+            )
+        else:
+            map_html = '<span class="no">Немає координат</span>'
         rows_html.append(
             "<tr>"
             f"<td data-sort=\"{html.escape(item.get('date') or '')}\">{day_label(item.get('date'))}</td>"
             f"<td>{html.escape(item.get('district') or '—')}</td>"
             f"<td>{html.escape(item.get('address') or item.get('address_kd') or '—')}</td>"
             f"<td>{html.escape(item.get('status') or '—')}</td>"
-            f"<td>{html.escape(item.get('objectids') or str(item.get('objectid') or '—'))}</td>"
+            f"<td>{objectid_html}</td>"
+            f"<td>{map_html}</td>"
             f"<td>{feed_status}</td></tr>"
         )
 
-    api_section = "".join(rows_html) or '<tr><td colspan="6" class="no">GIS API не повернув записів.</td></tr>'
+    api_section = "".join(rows_html) or '<tr><td colspan="7" class="no">GIS API не повернув записів.</td></tr>'
     api_error_html = f'<p class="error">Помилка GIS API: {html.escape(api_error)}</p>' if api_error else ""
     status = "Помилка GIS API" if api_error else ("Є заплановані" if future_api else "Немає запланованих")
     return f"""<!doctype html>
@@ -266,9 +349,11 @@ footer{{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:
 </ul>
 <p class="meta">Дати у feed: {html.escape(", ".join(incident_dates) or "немає")}</p></section>
 <h2>Ярмарки: заплановані та завершені</h2>
-<div class="scroll"><table class="sortable-table"><thead><tr><th>Дата</th><th>Район</th><th>Адреса з API</th><th>Статус ярмарку</th><th>Object ID</th><th>У feed / Waze</th></tr></thead><tbody>{api_section}</tbody></table></div>
+<div class="scroll"><table class="sortable-table"><thead><tr><th>Дата</th><th>Район</th><th>Адреса з API</th><th>Статус ярмарку</th><th>GIS-запис (Object ID)</th><th>Координати / мапа</th><th>У feed / Waze</th></tr></thead><tbody>{api_section}</tbody></table></div>
 <h2>Джерела та файли</h2><section class="panel"><ul>
-<li><a href="https://gisserver.kyivcity.gov.ua/mayno/rest/services/KYIV_API/Trade_api/MapServer/1" target="_blank" rel="noopener">Офіційний GIS API — шар «Заплановані»</a></li>
+<li><a href="{html.escape(GIS_LAYER_URL, quote=True)}" target="_blank" rel="noopener">Офіційний GIS API — шар «Зона ярмарки» (ID 1)</a></li>
+<li><a href="{html.escape(DATASET_URL, quote=True)}" target="_blank" rel="noopener">Офіційний набір відкритих даних про ярмарки Києва</a></li>
+<li><a href="{html.escape(DATASET_MAP_URL, quote=True)}" target="_blank" rel="noopener">Інтерактивна мапа ресурсу scheduledFairVenues</a></li>
 <li><a href="https://github.com/SapozhnikUA/yarmarok-kyiv/blob/main/outpoot/feed_fair.json" target="_blank" rel="noopener">Поточний Waze feed JSON</a></li>
 <li><a href="https://github.com/SapozhnikUA/yarmarok-kyiv/blob/main/outpoot/fairs-api.json" target="_blank" rel="noopener">Знімок даних GIS API</a></li>
 <li><a href="https://github.com/SapozhnikUA/yarmarok-kyiv/blob/main/data/waze-location-mapping.json" target="_blank" rel="noopener">Шаблони геометрії Waze</a></li>
