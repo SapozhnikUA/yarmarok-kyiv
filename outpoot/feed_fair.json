@@ -61,6 +61,54 @@
       "street": "вул. Івана Микитенка"
     },
     {
+      "polyline": "50.44841358136931 30.498981204596113 50.44876235717559 30.499130266711923",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-15T07:00:00+02:00",
+      "endtime": "2026-12-15T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261215_734339_1",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Олеся Гончара"
+    },
+    {
+      "polyline": "50.44876235717559 30.499130266711923 50.448931400592045 30.49913824639684",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-15T07:00:00+02:00",
+      "endtime": "2026-12-15T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261215_734339_2",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Олеся Гончара"
+    },
+    {
+      "polyline": "50.45648339109572 30.399530012960344 50.45722491973083 30.399429536462343",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-15T07:00:00+02:00",
+      "endtime": "2026-12-15T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261215_734253_1",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Рене Декарта"
+    },
+    {
+      "polyline": "50.45722491973083 30.399429536462343 50.45779734239565 30.399345608836082",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-15T07:00:00+02:00",
+      "endtime": "2026-12-15T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261215_734253_2",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Рене Декарта"
+    },
+    {
       "polyline": "50.399952188195 30.527951315963 50.400083673203 30.526499737396",
       "direction": "BOTH_DIRECTIONS",
       "starttime": "2026-12-16T07:00:00+02:00",
@@ -109,6 +157,102 @@
       "street": "вул. Підлісна"
     },
     {
+      "polyline": "50.504861160854006 30.442981597876308 50.50490722064798 30.443481829857 50.5053208048826 30.44624523484308",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-16T07:00:00+02:00",
+      "endtime": "2026-12-16T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261216_734440_1",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "просп. Європейського Союзу"
+    },
+    {
+      "polyline": "50.442101602571405 30.623894298578403 50.4413282108964 30.621376795197932",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-16T07:00:00+02:00",
+      "endtime": "2026-12-16T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261216_735086_1",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "просп. Соборності"
+    },
+    {
+      "polyline": "50.439616418828315 30.615756549944734 50.440308739202 30.618037075709",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-16T07:00:00+02:00",
+      "endtime": "2026-12-16T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261216_735086_2",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "просп. Соборності"
+    },
+    {
+      "polyline": "50.440782937999 30.619590509563 50.440308739202 30.618037075709",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-16T07:00:00+02:00",
+      "endtime": "2026-12-16T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261216_735086_3",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "просп. Соборності"
+    },
+    {
+      "polyline": "50.4413282108964 30.621376795197932 50.44104973509911 30.62046452304245",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-16T07:00:00+02:00",
+      "endtime": "2026-12-16T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261216_735086_4",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "просп. Соборності"
+    },
+    {
+      "polyline": "50.44104973509911 30.62046452304245 50.440782937999 30.619590509563",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-16T07:00:00+02:00",
+      "endtime": "2026-12-16T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261216_735086_5",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "просп. Соборності"
+    },
+    {
+      "polyline": "50.45648339109572 30.399530012960344 50.45722491973083 30.399429536462343",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-17T07:00:00+02:00",
+      "endtime": "2026-12-17T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261217_735709_1",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Рене Декарта"
+    },
+    {
+      "polyline": "50.45722491973083 30.399429536462343 50.45779734239565 30.399345608836082",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-17T07:00:00+02:00",
+      "endtime": "2026-12-17T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261217_735709_2",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Рене Декарта"
+    },
+    {
       "polyline": "50.473497611781 30.508484320261 50.473972169822 30.50852783167",
       "direction": "BOTH_DIRECTIONS",
       "starttime": "2026-12-17T07:00:00+02:00",
@@ -143,6 +287,18 @@
       "type": "ROAD_CLOSED",
       "subtype": "ROAD_CLOSED_EVENT",
       "street": "вул. Юрківська"
+    },
+    {
+      "polyline": "50.45090096590752 30.681061604621153 50.451557 30.680335",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-18T07:00:00+02:00",
+      "endtime": "2026-12-18T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261218_736251_1",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Алматинська"
     },
     {
       "polyline": "50.4375745567198 30.64636730310541 50.437197726372155 30.646341376885086",
@@ -191,6 +347,66 @@
       "type": "ROAD_CLOSED",
       "subtype": "ROAD_CLOSED_EVENT",
       "street": "вул. Гроденська"
+    },
+    {
+      "polyline": "50.46491020531367 30.46860747016827 50.46462524246707 30.46827952062895",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-18T07:00:00+02:00",
+      "endtime": "2026-12-18T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261218_736849_1",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Деревлянська"
+    },
+    {
+      "polyline": "50.46462524246707 30.46827952062895 50.46448301152053 30.468115834120507",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-18T07:00:00+02:00",
+      "endtime": "2026-12-18T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261218_736849_2",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Деревлянська"
+    },
+    {
+      "polyline": "50.46448301152053 30.468115834120507 50.4640638848167 30.467633482032568",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-18T07:00:00+02:00",
+      "endtime": "2026-12-18T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261218_736849_3",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Деревлянська"
+    },
+    {
+      "polyline": "50.44841358136931 30.498981204596113 50.44876235717559 30.499130266711923",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-18T07:00:00+02:00",
+      "endtime": "2026-12-18T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261218_737073_1",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Олеся Гончара"
+    },
+    {
+      "polyline": "50.44876235717559 30.499130266711923 50.448931400592045 30.49913824639684",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-18T07:00:00+02:00",
+      "endtime": "2026-12-18T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261218_737073_2",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "вул. Олеся Гончара"
     },
     {
       "polyline": "50.47495033105694 30.620962135984346 50.475256476650074 30.622061914634887",
@@ -1091,6 +1307,30 @@
       "type": "ROAD_CLOSED",
       "subtype": "ROAD_CLOSED_EVENT",
       "street": "вул. Стадіонна"
+    },
+    {
+      "polyline": "50.489345683317744 30.46973434290844 50.48922681612197 30.470560041885285",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-19T07:00:00+02:00",
+      "endtime": "2026-12-19T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261219_737956_1",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "просп. Степана Бандери"
+    },
+    {
+      "polyline": "50.48972679253001 30.467036610202875 50.48972642611069 30.4670639976923 50.489345683317744 30.46973434290844",
+      "direction": "BOTH_DIRECTIONS",
+      "starttime": "2026-12-19T07:00:00+02:00",
+      "endtime": "2026-12-19T17:00:00+02:00",
+      "description": "Ярмарок",
+      "event": "Fair",
+      "id": "UA20261219_737956_2",
+      "type": "ROAD_CLOSED",
+      "subtype": "ROAD_CLOSED_EVENT",
+      "street": "просп. Степана Бандери"
     },
     {
       "polyline": "50.42096232473 30.541521547383 50.421325687025 30.541904717984",
