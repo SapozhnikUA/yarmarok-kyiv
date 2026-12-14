@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ярмарок на мапі — Київ</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--panel:#fff;--ink:#172033;--muted:#64748b;--line:#dbe3ef;--blue:#1677e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:16px 22px;background:#fff;border-bottom:1px solid var(--line)}h1{font-size:clamp(20px,3vw,28px);margin:0 0 5px}#subtitle{color:var(--muted)}
+main{max-width:1500px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 5px 20px #14213d0b}
+#map{height:min(72vh,760px);min-height:430px;width:100%}.panel h2{font-size:17px;margin:0;padding:14px 16px;border-bottom:1px solid var(--line)}
+#details{max-height:72vh;overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}td:first-child{width:42%;font-weight:650;background:#f7f9fc;color:#334155}
+a{color:var(--blue)}.error{padding:18px;color:#b42318}.back{display:inline-block;margin-top:7px}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}#map{height:58vh;min-height:360px}#details{max-height:none}}
+</style></head><body>
+<header><h1 id="title">Ярмарок на мапі</h1><div id="subtitle">Завантаження даних GIS API…</div><a class="back" href="fairs-report.html">← Повернутися до звіту</a></header>
+<main><section class="panel"><h2>Геометрія ярмарку</h2><div id="map"></div></section>
+<section class="panel"><h2>Атрибути офіційного GIS-запису</h2><div id="details"><p style="padding:16px">Завантаження…</p></div></section></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(async()=>{
+ const id=new URLSearchParams(location.search).get("objectid");
+ const title=document.getElementById("title"),subtitle=document.getElementById("subtitle"),details=document.getElementById("details");
+ const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ if(!id){details.innerHTML='<p class="error">У посиланні не вказано Object ID.</p>';return;}
+ try{
+  const response=await fetch("fairs-api.json",{cache:"no-store"});if(!response.ok)throw new Error("Не вдалося завантажити знімок GIS API.");
+  const data=await response.json(),record=(data.records||[]).find(x=>String(x.objectid)===id);
+  if(!record)throw new Error("Запис Object ID "+id+" відсутній у поточному знімку GIS API.");
+  const a=record.attributes||{};
+  title.textContent=a.address||record.address||("Ярмарок Object ID "+id);
+  subtitle.textContent=[a.district||record.district,record.date].filter(Boolean).join(" · ")+" · Object ID "+id;
+  details.innerHTML='<table><tbody>'+Object.entries(a).map(([k,v])=>'<tr><td>'+esc(k)+'</td><td>'+esc(v===null?"—":typeof v==="object"?JSON.stringify(v):v)+'</td></tr>').join("")+'</tbody></table>';
+  const map=L.map("map");L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:20,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  const g=record.geometry,layers=[];
+  if(g?.rings?.length){const paths=g.rings.map(r=>r.map(([x,y])=>[y,x]));const layer=L.polygon(paths,{color:"#0878e8",weight:3,opacity:1,fillColor:"#1684ff",fillOpacity:.48}).addTo(map);layer.bindPopup("<b>"+esc(title.textContent)+"</b><br>Object ID: "+esc(id));layers.push(layer);}
+  else if(g?.x!==undefined&&g?.y!==undefined){const layer=L.circleMarker([g.y,g.x],{radius:9,color:"#0878e8",fillColor:"#1684ff",fillOpacity:.8}).addTo(map);layer.bindPopup("<b>"+esc(title.textContent)+"</b><br>Object ID: "+esc(id));layers.push(layer);}
+  if(layers.length){map.fitBounds(L.featureGroup(layers).getBounds().pad(.18));}
+  else if(record.latitude&&record.longitude){map.setView([record.latitude,record.longitude],17);}
+  else{map.setView([50.4501,30.5234],12);details.insertAdjacentHTML("afterbegin",'<p class="error">GIS API не повернув геометрію для цього запису.</p>');}
+ }catch(e){details.innerHTML='<p class="error">'+esc(e.message)+'</p>';subtitle.textContent="Помилка завантаження";}
+})();
+</script></body></html>
